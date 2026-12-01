@@ -51,7 +51,7 @@ class CardGenerationService
         $n = $fichas->count();
         if ($n < 25) {
             throw ValidationException::withMessages([
-                'groupFicha_id' => "El tema tiene {$n} fichas activas; se necesitan al menos 25.",
+                'groupFicha_id' => "El tema {$groupFichaId} tiene {$n} fichas activas; se necesitan al menos 25.",
             ]);
         }
 
@@ -114,9 +114,10 @@ class CardGenerationService
             foreach ($rows as $i => $row) {
                 $cardId = $firstId + $i;
                 foreach (range(1, 25) as $pos) {
+                    $key = 'pos' . str_pad((string) $pos, 2, '0', STR_PAD_LEFT); // pos01..pos25
                     $pivot[] = [
                         'card_id'    => $cardId,
-                        'ficha_id'   => $row["pos{$pos}"],
+                        'ficha_id'   => $row[$key],   // ✅ coincide con buildCardRow
                         'posicion'   => $pos,
                         'created_at' => $ts,
                         'updated_at' => $ts,

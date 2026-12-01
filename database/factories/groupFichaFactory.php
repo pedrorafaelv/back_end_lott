@@ -25,7 +25,7 @@ class GroupFichaFactory extends Factory
     {
         return $this->state(function (array $attributes) {
             return [
-                'name' => 'Caricaturas theme',
+                'name' => 'Caricatures theme',
                 'description' => 'Tema de figuras estilo caricatura',
                 'status' => '1',
                 'created_at' => now(),

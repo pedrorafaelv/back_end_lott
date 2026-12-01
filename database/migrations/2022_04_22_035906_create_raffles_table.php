@@ -19,7 +19,7 @@ class CreateRafflesTable extends Migration
             $table->string('description', 255)->nullable();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('group_id')->nullable();
-            $table->timestamp('start_date');
+            $table->timestamp('start_date')->nullable();
             $table->timestamp('end_date')->nullable();
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');        
             $table->foreign('group_id')->references('id')->on('groups')->onDelete('cascade');

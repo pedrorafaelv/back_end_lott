@@ -17,7 +17,7 @@ class CardSeeder extends Seeder
 
             // Ajusta el groupFicha_id y el count que quieras sembrar.
             $groupFichaId = 1;
-            $count        = 500;
+            $count        = 20;
             // GroupFicha::where('status',1)->each(fn($g) => $service->generateForGroupFicha($g->id, 500));
 
             $result = $service->generateForGroupFicha($groupFichaId, $count);

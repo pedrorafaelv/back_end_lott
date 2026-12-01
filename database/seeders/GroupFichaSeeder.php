@@ -11,8 +11,8 @@ class GroupFichaSeeder extends Seeder
     {
         GroupFicha::query()->delete();
 
-        GroupFicha::factory()->comics()->create();
         GroupFicha::factory()->caricatura()->create();
+        GroupFicha::factory()->comics()->create();
         GroupFicha::factory()->futbol()->create();
         GroupFicha::factory()->animales()->create();
         GroupFicha::factory()->deportes()->create();
