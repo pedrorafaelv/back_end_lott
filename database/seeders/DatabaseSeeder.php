@@ -10,6 +10,7 @@ use Database\Seeders\GroupFichaSeeder;
 use Database\Seeders\Fichaseeder;
 use Database\Seeders\Cardseeder;
 use Database\Seeders\LevelUserSeeder;
+use Database\Seeders\GroupFichaSeeder;
 
 
 class DatabaseSeeder extends Seeder
@@ -29,9 +30,9 @@ class DatabaseSeeder extends Seeder
             GroupSeeder::class,
             FichaSeeder::class,
             FichaGroupFichaSeeder::class,
-            GroupUserSeeder::class,
             CardSeeder::class,
             AccountsSeeder::class,
+            GroupUserSeeder::class,
             // RaffleSeeder::class,
             WithdrawalRequestSeeder::class,
             WithdrawalLogSeeder::class,
