@@ -75,4 +75,9 @@ class FirebaseService
             'email_verified' => (bool) $claims->get('email_verified', false),
         ];
     }
+
+    public function sendPasswordResetEmail(string $email): void{
+         $this->auth->sendPasswordResetEmail($email);
+         
+    }
 }

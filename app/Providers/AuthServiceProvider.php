@@ -13,6 +13,8 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
+        \App\Models\Event::class => \App\Policies\EventPolicy::class,
+
         // 'App\Models\Model' => 'App\Policies\ModelPolicy',
     ];
 
@@ -24,6 +26,8 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
+        \App\Models\Raffle::observe(\App\Observers\RaffleObserver::class);
+
 
         //
     }

@@ -1,53 +1,16 @@
 <?php
-
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CardRaffle extends Model
 {
-    use HasFactory;
-
     protected $table = 'card_raffle';
+    protected $fillable = ['card_id','raffle_id','user_id','indice','status','cancelled_at','cancelled_reason','start_date','end_date'];
+    protected $casts = ['cancelled_at' => 'datetime','start_date' => 'datetime','end_date' => 'datetime'];
 
-    protected $fillable = [
-        'raffle_id',
-        'card_id',
-        'user_id',
-        'indice',
-        'status',
-        'cancelled_at',
-        'cancelled_reason',
-        // 'active',
-        'start_date',
-        'end_date',
-        'created_at',
-        'updated_at',
-    ];
-
-    // ✅ Casts para fechas
-    protected $casts = [
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'cancelled_at' => 'datetime',
-        'start_date' => 'datetime',
-        'end_date' => 'datetime',
-    ];
-
-    public function raffle()
-    {
-        return $this->belongsTo(Raffle::class);
-    }
-
-    public function card()
-    {
-        return $this->belongsTo(Card::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
-
+    public function card(): BelongsTo   { return $this->belongsTo(Card::class); }
+    public function raffle(): BelongsTo { return $this->belongsTo(Raffle::class); }
+    public function user(): BelongsTo   { return $this->belongsTo(User::class); }
 }

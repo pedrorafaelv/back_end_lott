@@ -147,4 +147,12 @@ public function completedWithdrawals()
 {
     return $this->hasMany(Withdrawal::class, 'completed_by');
 }
+
+public function levelUserCurrent(): HasOne
+{
+    return $this->hasOne(LevelUser::class)->where('is_current', true);
+}
+public function eventsHosted(): HasMany { return $this->hasMany(Event::class, 'user_id'); }
+public function eventInvitations(): HasMany { return $this->hasMany(EventInvitation::class, 'invitee_id'); }
+
 }

@@ -19,6 +19,10 @@ use App\Http\Controllers\Api\CurrencyController;
 use App\Http\Controllers\Api\TermsController;
 use App\Http\Middleware\CaptureRequestContext;
 use App\Http\Controllers\Api\ExchangeRateController;
+use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\EventInvitationController;
+use App\Http\Controllers\Api\EventRaffleController;
+use App\Http\Controllers\Api\MessageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -278,4 +282,26 @@ Route::prefix('currencies')->group(function () {
 
 Route::prefix('terms')->middleware('throttle:60,1')->group(function () {
     Route::get('/version', [TermsController::class, 'publicVersion']);
+});
+
+Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
+    Route::apiResource('events', EventController::class);
+    Route::patch('events/{event}/extend', [EventController::class, 'extend']);
+    Route::post('events/{event}/close',  [EventController::class, 'close']);
+    Route::post('events/{event}/cancel', [EventController::class, 'cancel']);
+
+    Route::get('events/{event}/raffles',  [EventRaffleController::class, 'index']);
+    Route::post('events/{event}/raffles', [EventRaffleController::class, 'store']);
+
+    Route::get('events/{event}/invitations',  [EventInvitationController::class, 'index']);
+    Route::post('events/{event}/invitations', [EventInvitationController::class, 'store']);
+    Route::post('invitations/{invitation}/accept', [EventInvitationController::class, 'accept']);
+    Route::post('invitations/{invitation}/reject', [EventInvitationController::class, 'reject']);
+    Route::get('invitations/code/{code}', [EventInvitationController::class, 'showByCode']);
+
+    Route::get('conversations', [MessageController::class, 'conversations']);
+    Route::post('conversations', [MessageController::class, 'open']);
+    Route::get('conversations/{conversation}/messages', [MessageController::class, 'messages']);
+    Route::post('conversations/{conversation}/messages', [MessageController::class, 'send']);
+    Route::patch('messages/{message}/read', [MessageController::class, 'markRead']);
 });

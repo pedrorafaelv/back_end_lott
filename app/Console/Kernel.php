@@ -27,6 +27,8 @@ class Kernel extends ConsoleKernel
         ->everyMinute()
         ->withoutOverlapping()
         ->runInBackground();
+        $schedule->job(new \App\Jobs\StartScheduledEvents)->everyMinute();
+        $schedule->job(new \App\Jobs\FinalizeEventsIfDone)->everyMinute();
     }
 
     /**

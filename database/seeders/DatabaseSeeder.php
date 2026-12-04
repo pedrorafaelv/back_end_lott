@@ -10,7 +10,6 @@ use Database\Seeders\GroupFichaSeeder;
 use Database\Seeders\Fichaseeder;
 use Database\Seeders\Cardseeder;
 use Database\Seeders\LevelUserSeeder;
-use Database\Seeders\GroupFichaSeeder;
 
 
 class DatabaseSeeder extends Seeder

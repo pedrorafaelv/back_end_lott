@@ -10,9 +10,8 @@ class Currency extends Model
 {
     protected $table= 'currencies';
 
-    protected $fillable = [
-        'code', 'name', 'symbol', 'decimals', 'flag', 'is_crypto', 'is_active', 'display_order'
-    ];
+    protected $fillable = ['code','name','symbol','decimals','flag','is_crypto','is_active','display_order'];
+    protected $casts = ['is_crypto' => 'boolean','is_active' => 'boolean','decimals' => 'integer'];
 
     // scopes 
      public function scopeActive(Builder $q): Builder

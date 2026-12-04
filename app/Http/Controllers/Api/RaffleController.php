@@ -98,7 +98,7 @@ class RaffleController extends BaseApiController
         $raffle->groupficha_id = $request->groupficha_id;
         $raffle->total_amount = 0;
         $raffle->card_amount  = $request->card_amount;
-        $raffle->currency     = $request->currency;
+        $raffle->currency_id   = $request->currency_id;
         $raffle->minimun_play = $request->minimun_play;
         $raffle->maximun_play = $request->maximun_play;
         $raffle->maximun_user_play = $request->maximun_user_play;

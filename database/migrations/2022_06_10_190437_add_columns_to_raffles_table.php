@@ -18,7 +18,7 @@ class AddColumnsToRafflesTable extends Migration
                 $table->integer('groupficha_id')->nullable();
                 $table->unsignedDecimal('total_amount', $precision = 8, $scale = 2)->nullable(); //total bet
                 $table->unsignedDecimal('card_amount', $precision = 8, $scale = 2)->nullable(); //bet bike
-                $table->string('currency')->nullable();                    //currency 
+                $table->integer('currency_id')->nullable();                    
                 $table->integer('minimun_play')->nullable();
                 $table->integer('maximun_play')->nullable();
                 $table->integer('maximun_user_play')->nullable();

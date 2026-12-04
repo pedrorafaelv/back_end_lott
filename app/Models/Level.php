@@ -32,6 +32,8 @@ class Level extends Model
         'can_use_auto_type' => 'boolean',
         'can_use_custom_fichas' => 'boolean',
         'max_amount' => 'decimal:2',
+        'can_create_events' => 'boolean',
+        'event_commission_percent' => 'decimal:2',
         'start_date' => 'datetime',
         'end_date' => 'datetime',
     ];

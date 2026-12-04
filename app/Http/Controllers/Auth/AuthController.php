@@ -222,6 +222,11 @@ class AuthController extends Controller
 
         return response()->json(['success' => true, 'user' => ['id' => $user->id]], 201);
     }
+
+    public function forgotPassword(Request $request): JsonResponse{
+           
+
+    } 
 }
 
 

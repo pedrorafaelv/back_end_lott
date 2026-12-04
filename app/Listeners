@@ -1,0 +1,1 @@
+<?phpapp(\App\Services\RaffleService::class)->finish($raffle);
